@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* East Valley Pool Guy — Light/clean Trades, friendly pool service
+     Distinguishes from Catalina (editorial dark navy) and AZQ (industrial dark) */
+  --color-background: #f4f8fb;       /* pool-water tint off-white */
+  --color-surface: #ffffff;          /* white cards */
+  --color-foreground: #0a3f66;       /* deep pool blue */
+  --color-muted: #5a7a94;            /* slate-blue secondary */
+  --color-accent: #19a7d9;           /* bright pool turquoise (matches logo) */
+  --color-accent-deep: #0c6e92;      /* deep accent */
+  --color-sun: #ffb833;              /* sunny yellow (matches logo sun) */
+  --color-border: #d8e4ed;
+  --color-soft: #e6f1f8;             /* very light blue tint for alternating sections */
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: var(--font-manrope);
+  --font-body: var(--font-inter);
+}
+
+html, body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: 'kern', 'liga', 'calt', 'tnum';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+html.lenis.lenis-stopped { overflow: hidden; }
+
+.tabular { font-feature-settings: 'tnum'; }
+
+/* Soft pool-themed backdrop for sections without photos */
+.pool-backdrop {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(25, 167, 217, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 184, 51, 0.06) 0%, transparent 60%),
+    var(--color-background);
+}
+
+/* Display type — Manrope, modern friendly */
+.display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.display-light {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* Hero overlay — subtle blue gradient for photos */
+.hero-overlay-light {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 248, 251, 0) 0%,
+    rgba(244, 248, 251, 0.7) 70%,
+    var(--color-background) 100%
+  );
+}
+
+/* Subtle water ripple animation */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.ripple-mark::before,
+.ripple-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: ripple 3s ease-out infinite;
+}
+.ripple-mark::after { animation-delay: 1.5s; }
